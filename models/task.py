@@ -1,12 +1,16 @@
 class Task:
-    """Represents a single task within a project."""
-    def __init__(self, description, status="Pending"):
-        self.description = description
+    def __init__(self, title, project, status="Pending"):
+        self._title = title
+        self.project = project
         self.status = status
 
+    @property
+    def title(self):
+        return self._title
+
     def to_dict(self):
-        """Prepares task data for storage."""
         return {
-            "description": self.description,
+            "title": self.title,
+            "project": self.project,
             "status": self.status
         }

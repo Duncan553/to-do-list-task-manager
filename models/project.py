@@ -1,14 +1,16 @@
 class Project:
-    def __init__(self, title, description, due_date):
-        self.title = title
-        self.description = description
-        self.due_date = due_date
+    def __init__(self, title, user):
+        self._title = title
+        self.user = user
         self.tasks = []
+
+    @property
+    def title(self):
+        return self._title
 
     def to_dict(self):
         return {
             "title": self.title,
-            "description": self.description,
-            "due_date": self.due_date,
+            "user": self.user,
             "tasks": self.tasks
         }
